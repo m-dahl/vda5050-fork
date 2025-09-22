@@ -25,7 +25,7 @@ pub struct Connection {
 /// Connection state.
 #[cfg_attr(feature = "fmt", derive(Debug))]
 #[cfg_attr(feature = "serde",
-    derive(serde::Serialize, serde::Deserialize),
+    derive(serde::Serialize, serde::Deserialize, PartialEq),
     serde(rename_all = "SCREAMING_SNAKE_CASE")
 )]
 pub enum ConnectionState {

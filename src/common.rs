@@ -52,6 +52,7 @@ pub struct BoundingBoxReference {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "camelCase")
 )]
+#[derive(Clone)]
 pub struct ControlPoint {
     /// X coordinate described in the world coordinate system.
     pub x: f32,
@@ -84,6 +85,7 @@ pub struct LoadDimensions {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "camelCase")
 )]
+#[derive(Clone, Default)]
 pub struct NodePosition {
     /// X coordinate described in the world coordinate system.
     pub x: f32,
@@ -111,6 +113,7 @@ pub struct NodePosition {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "camelCase")
 )]
+#[derive(Clone)]
 pub struct Trajectory {
     /// Defines the number of control points that influence any given point on the curve. Increasing the degree increases continuity. If not defined, the default value is 1.
     pub degree: i64,

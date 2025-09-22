@@ -103,6 +103,7 @@ pub struct EdgeState {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "camelCase")
 )]
+#[derive(Clone, Default)]
 pub struct ActionState {
     /// Unique action_id, e.g. blink_123jdaimoim234
     pub action_id: String,
@@ -122,8 +123,10 @@ pub struct ActionState {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "SCREAMING_SNAKE_CASE")
 )]
+#[derive(Clone, Default, PartialEq)]
 pub enum ActionStatus {
     /// Action was received by AGV but the node where it triggers was not yet reached or the edge where it is active was not yet entered.
+    #[default]
     Waiting,
     /// Action was triggered, preparatory measures are initiated.
     Initializing,

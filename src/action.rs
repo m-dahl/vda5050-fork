@@ -8,6 +8,7 @@ use alloc::vec::Vec;
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "camelCase")
 )]
+#[derive(Clone, Default)]
 pub struct Action {
     ///  Name of action as described in the first column of "Actions and Parameters" Identifies the function of the action.
     pub action_type: String,
@@ -27,12 +28,14 @@ pub struct Action {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "SCREAMING_SNAKE_CASE")
 )]
+#[derive(Clone, Default)]
 pub enum BlockingType {
     /// Action can happen in parallel with others, including movement.
     None,
     /// Action can happen simultaneously with others, but not while moving.
     Soft,
     /// No other actions can be performed while this action is running.
+    #[default]
     Hard
 }
 
@@ -42,6 +45,7 @@ pub enum BlockingType {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "camelCase")
 )]
+#[derive(Clone)]
 pub struct ActionParameter {
     ///  The key of the action parameter. For example. duration, direction, signal.
     pub key: String,
@@ -56,6 +60,7 @@ pub struct ActionParameter {
     serde(untagged)
 )]
 #[cfg_attr(test, derive(PartialEq))]
+#[derive(Clone)]
 pub enum ActionParameterValue {
     Null,
     Boolean(bool),

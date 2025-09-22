@@ -10,6 +10,7 @@ use crate::common::{HeaderId, NodePosition, Timestamp, Trajectory};
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "camelCase")
 )]
+#[derive(Clone, Default)]
 pub struct Order {
     /// header_id of the message. The header_id is defined per topic and incremented by 1 with each sent (but not necessarily received) message.
     pub header_id: HeaderId,
@@ -38,6 +39,7 @@ pub struct Order {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "camelCase")
 )]
+#[derive(Clone, Default)]
 pub struct Node {
     /// Unique node identification. For example: pumpenhaus_1, MONTAGE
     pub node_id: String,
@@ -58,6 +60,7 @@ pub struct Node {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "camelCase")
 )]
+#[derive(Clone, Default)]
 pub struct Edge {
     /// Unique edge identification
     pub edge_id: String,
@@ -101,6 +104,7 @@ pub struct Edge {
     derive(serde::Serialize, serde::Deserialize),
     serde(rename_all = "SCREAMING_SNAKE_CASE")
 )]
+#[derive(Clone)]
 pub enum OrientationType {
     /// Relative to the global project specific map coordinate system.
     Global,

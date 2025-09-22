@@ -38,6 +38,7 @@ pub mod v2_0 {
     pub mod common {
         pub use crate::action::Action as Action;
         pub use crate::action::ActionParameter as ActionParameter;
+        pub use crate::action::ActionParameterValue as ActionParameterValue;
         pub use crate::action::BlockingType as BlockingType;
 
         pub use crate::common::AgvPosition as AgvPosition;
@@ -100,6 +101,7 @@ pub mod v2_0 {
 
     pub mod state {
         pub use crate::state::ActionState as ActionState;
+        pub use crate::state::ActionStatus as ActionStatus;
         pub use crate::state::BatteryState as BatteryState;
         pub use crate::state::EdgeState as EdgeState;
         pub use crate::state::Error as Error;
